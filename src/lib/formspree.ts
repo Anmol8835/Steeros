@@ -1,8 +1,7 @@
 /**
- * Shared signup forwarder. All three forms (early access, newsletter,
- * enterprise leads) POST through their /api routes, which validate and
- * then forward here — Formspree emails each submission to the Steeros
- * inbox. No database.
+ * Shared signup forwarder. Both forms (newsletter, enterprise leads)
+ * POST through their /api routes, which validate and then forward here
+ * — Formspree emails each submission to the Steeros inbox. No database.
  */
 
 export const FORMSPREE_ENDPOINT =

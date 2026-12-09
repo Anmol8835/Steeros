@@ -34,14 +34,13 @@ No per-section fades, no marquee, no hover-everything. Everything collapses to s
 - `GET /api/config` — downloads `routes.free.yaml` (mirrors the real Steeros free-config endpoint)
 - `POST /api/lead` — enterprise lead capture
 - `POST /api/newsletter` — newsletter signup
-- `POST /api/early-access` — early access waitlist
 
-All three signup endpoints validate the email and forward to **Formspree** via `src/lib/formspree.ts`, which emails each submission to the Steeros inbox. No database:
+Both signup endpoints validate the email and forward to **Formspree** via `src/lib/formspree.ts`, which emails each submission to the Steeros inbox. No database:
 
-- Each submission carries a `source` field (`early-access` / `newsletter` / `lead`) and a `_subject` for a readable email subject line, so one Formspree form serves all three.
+- Each submission carries a `source` field (`newsletter` / `lead`) and a `_subject` for a readable email subject line, so one Formspree form serves both.
 - `FORMSPREE_ENDPOINT` (defaults to the production form, `https://formspree.io/f/xjykjkyd`) overrides the form. Set it in Vercel → Settings → Environment Variables only if you swap forms.
 
 ## Footer
 
-Newsletter signup, link columns (Product / Resources / Company, including Early access → `/early-access`), and a legal row with real `/terms` and `/privacy` pages. The Socials column is intentionally absent until Steeros has public profiles.
+Newsletter signup, link columns (Product / Resources / Company), and a legal row with real `/terms` and `/privacy` pages. The Socials column is intentionally absent until Steeros has public profiles.
 # Steeros
