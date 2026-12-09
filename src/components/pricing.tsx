@@ -1,15 +1,12 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import Link from "next/link";
 import { Check } from "@phosphor-icons/react";
-import { Magnetic } from "@/components/ui/magnetic";
 
 /**
- * Two ways in. The early access card routes to /early-access; the
- * enterprise form mirrors the real /api/enterprise/lead endpoint
- * (name, email, company) and forwards to Formspree. On a white page,
- * the enterprise card is the one burgundy field besides the stat band.
+ * The enterprise form mirrors the real /api/lead endpoint (name,
+ * email, company) and forwards to Formspree. On a white page, the
+ * enterprise card is the one burgundy field besides the stat band.
  */
 
 const ENTERPRISE_ITEMS = [
@@ -146,32 +143,9 @@ export function Pricing() {
         Free to pilot. Built for fleets.
       </h2>
 
-      <div className="mt-11 grid gap-6 lg:grid-cols-2">
-        {/* early access */}
-        <div className="flex h-full flex-col rounded-2xl border border-line bg-white p-8 shadow-[0_2px_4px_rgba(34,22,26,0.04),0_24px_48px_-24px_rgba(34,22,26,0.16)] md:p-10">
-          <div className="flex items-baseline justify-between">
-            <span className="text-sm font-medium text-muted">Early access</span>
-            <span className="text-sm text-faint">Invite-only</span>
-          </div>
-          <p className="mt-7 text-base leading-relaxed text-muted">
-            One proxy that routes every prompt to the cheapest model
-            that can handle it — up to 85% lower spend, same quality.
-            Drop your email and we’ll send an invite when a slot opens.
-          </p>
-          <div className="mt-auto pt-8">
-            <Magnetic strength={0.15}>
-              <Link
-                href="/early-access"
-                className="flex h-12 items-center justify-center rounded-full bg-burgundy px-7 text-sm font-medium text-white transition-all duration-200 hover:shadow-[0_8px_20px_-8px_rgba(138,34,51,0.6)] active:translate-y-px"
-              >
-                Get early access
-              </Link>
-            </Magnetic>
-          </div>
-        </div>
-
+      <div className="mx-auto mt-11 max-w-2xl">
         {/* enterprise, the burgundy field */}
-        <div className="flex h-full flex-col rounded-2xl bg-burgundy p-8 shadow-[0_2px_4px_rgba(34,22,26,0.06),0_28px_56px_-24px_rgba(138,34,51,0.55)] md:p-10">
+        <div className="flex flex-col rounded-2xl bg-burgundy p-8 shadow-[0_2px_4px_rgba(34,22,26,0.06),0_28px_56px_-24px_rgba(138,34,51,0.55)] md:p-10">
           <div className="flex items-baseline justify-between">
             <span className="text-sm font-medium text-white">Enterprise</span>
             <span className="text-sm text-white/70">Custom pricing</span>

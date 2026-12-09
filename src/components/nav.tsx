@@ -6,11 +6,10 @@ import Link from "next/link";
 import { HoneycombLogo } from "@/components/ui/honeycomb-logo";
 import { NavAuth } from "@/components/nav-auth";
 
-const LINKS: { label: string; href: string; highlight?: boolean }[] = [
+const LINKS: { label: string; href: string }[] = [
   { label: "How it routes", href: "#pipeline" },
   { label: "Tiers", href: "#tiers" },
   { label: "Pricing", href: "#pricing" },
-  { label: "Early access", href: "/early-access", highlight: true },
 ];
 
 export function Nav() {
@@ -42,24 +41,16 @@ export function Nav() {
               <Link
                 key={l.href}
                 href={l.href}
-                className={
-                  l.highlight
-                    ? "rounded-full bg-burgundy-tint px-4 py-1.5 text-base font-medium text-burgundy transition-colors duration-200 hover:bg-burgundy/15"
-                    : "text-base font-medium text-muted transition-colors duration-200 hover:text-ink"
-                }
+                className="text-base font-medium text-muted transition-colors duration-200 hover:text-ink"
               >
                 {l.label}
               </Link>
             ))}
-            <NavAuth />
           </div>
 
-          <a
-            href="#pricing"
-            className="flex h-10 items-center rounded-full bg-burgundy px-5 text-sm font-medium text-white transition-all duration-200 hover:shadow-[0_8px_20px_-8px_rgba(138,34,51,0.6)] active:translate-y-px"
-          >
-            Start saving
-          </a>
+          <div className="flex items-center gap-5">
+            <NavAuth />
+          </div>
         </nav>
       </div>
     </header>
